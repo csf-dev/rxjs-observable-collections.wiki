@@ -1,10 +1,10 @@
 This module provides implementations of built-in JavaScript/ECMAScript collection types which emit a stream of [rxjs observable] actions as the collections' contents are altered.
 
-* [Array](ObservableArray.md)
-* [Set](ObservableSet.md)
-* [Map](ObservableMap.md)
-* [WeakSet](ObservableWeakSet.md)
-* [WeakMap](ObservableWeakMap.md)
+* [Array](ObservableArray)
+* [Set](ObservableSet)
+* [Map](ObservableMap)
+* [WeakSet](ObservableWeakSet)
+* [WeakMap](ObservableWeakMap)
 
 In all of the cases above, the 'observable' implementation is a JavaScript subclass of its normal implementation. There are also [two wrappers for weak sets and maps] available which add the ability to clear and/or replace their contents.
 
