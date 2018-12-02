@@ -18,4 +18,4 @@ A few types are common to most, or all collection types though:
     * Indicates that the collection has been emptied.
     * Available for non-weak Map & Set, plus the clearable wrappers for the weak versions.
 
-[their clearable wrapper implementations]: WeakCollectionWrappers.md
+[their clearable wrapper implementations]: WeakCollectionWrappers
