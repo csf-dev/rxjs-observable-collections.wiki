@@ -26,4 +26,6 @@ When transpiled via [Babel] and [FlowJS], this module should support **ECMAScrip
 * Android Browser 4.4+ (KitKat onwards)
 * All versions of Edge
 
+[Babel]: https://babeljs.io/
+[FlowJS]: https://flow.org/
 [target browser support profile]: https://browserl.ist/?q=+%3E+0.2%25%2C+last+2+versions%2C+ChromeAndroid+%3E%3D+55%2C+Chrome+%3E%3D+55%2C+Firefox+%3E%3D+50%2C+FirefoxAndroid+%3E%3D+50%2C+Edge+%3E%3D+12%2C+IE+%3E%3D+9%2C+Opera+%3E%3D+42%2C+Safari+%3E%3D+10%2C+Android+%3E%3D+4.4%2C+iOS+%3E%3D+10%2C+Node+6%2C+Node+8%2C+Node+10
