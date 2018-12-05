@@ -22,7 +22,12 @@ Action type value   | Meaning
 **replaceContents** | Occurs when the contents of a collection are replaced with entirely new values. *Not applicable to 'weak' collections unless [the wrapper class] is used.*
 **clear**           | Occurs when the contents of a collection are cleared. *Not applicable to arrays or to 'weak' collections unless [the wrapper class] is used.*
 
-The `type` property *can be used as a discriminator between possible actions*.  Developers may also accomplish this via the `instanceof` keyword.  For example `if(anAction instanceof ArrayPushAction) { /* It's a push! /* }`.  Use whichever technique you prefer.
+The `type` property *can be used as a discriminator between possible actions*.  Developers may also accomplish this via the `instanceof` keyword.  The two following lines of code will accomplish the same thing; use whichever technique you prefer.
+
+```js
+if(anAction.type === 'push')            { /* It's a push! /* }`
+if(anAction instanceof ArrayPushAction) { /* It's a push! /* }`
+```
 
 [the wrapper class]: WeakCollectionWrappers
 
