@@ -1,4 +1,4 @@
-This module provides implementations of built-in JavaScript/ECMAScript collection types which emit a stream of [rxjs observable] actions as the collections' contents are altered.
+**Observable collections** provides implementations of JavaScript/ECMAScript collection types which emit a stream of [rxjs observable] actions as the collections' contents are altered.
 
 * [Array](ObservableArray)
 * [Set](ObservableSet)
@@ -6,18 +6,30 @@ This module provides implementations of built-in JavaScript/ECMAScript collectio
 * [WeakSet](ObservableWeakSet)
 * [WeakMap](ObservableWeakMap)
 
-In all of the cases above, the 'observable' implementation is a JavaScript subclass of its normal implementation. There are also [two wrappers for weak sets and maps] available which add the ability to clear and/or replace their contents.
-
+Also available are [two wrapper classes] which augment `WeakSet` and `WeakMap` adding the ability to clear them and/or replace their contents in an observable manner.
+ 
 [rxjs observable]: https://rxjs-dev.firebaseapp.com/
-[two wrappers for weak sets and maps]: WeakCollectionWrappers
+[two wrapper classes]: WeakCollectionWrappers
+[weak collection wrappers]: WeakCollectionWrappers
 
-## The stream of actions
-All of the implementations share one property: the action stream. This is an [rxjs BehaviourSubject] which is updated each time the contents of the collection change.
-
-The first value from the subject *always represents the collection's initial state*. Subsequent actions represent changes made to the collection.
-
-For every one of the collections (and wrappers) noted above, the stem is available at the read-only property `actions`.
-
-[Read more about the actions](ObservableActions)
+## Observable actions
+All of these classes expose a common property, named `actions`. This property is an [rxjs BehaviourSubject] which emits [an action object] when the collection is constructed (its initial state) and also each time it is changed.
 
 [rxjs BehaviourSubject]: https://rxjs-dev.firebaseapp.com/api/index/class/BehaviorSubject
+[an action object]: ObservableActions
+
+## Architecture
+Where supported by the environment, the observable implementations of the collection types *subclass the built in collection types they supplement*.  The [weak collection wrappers], on the other hand, *do not subclass the built-in collections*.
+
+## Browser/environment support
+When transpiled via [Babel] and [FlowJS], this module should support **ECMAScript 5** environments and up.  The [target browser support profile] covers more than 93% of browsers in global use, as of early December 2018.  Explicitly supported browsers are:
+
+* Internet Explorer 9+
+* Chrome 55+
+* Firefox 50+
+* Safari 10+
+* Safari iOS 10+
+* Android Browser 4.4+ (KitKat onwards)
+* All versions of Edge
+
+[target browser support profile]: https://browserl.ist/?q=+%3E+0.2%25%2C+last+2+versions%2C+ChromeAndroid+%3E%3D+55%2C+Chrome+%3E%3D+55%2C+Firefox+%3E%3D+50%2C+FirefoxAndroid+%3E%3D+50%2C+Edge+%3E%3D+12%2C+IE+%3E%3D+9%2C+Opera+%3E%3D+42%2C+Safari+%3E%3D+10%2C+Android+%3E%3D+4.4%2C+iOS+%3E%3D+10%2C+Node+6%2C+Node+8%2C+Node+10
