@@ -1,31 +1,34 @@
-The `actions` subject upon observable collections emits a stream of **Action** objects. These actions describe how the state of the collection has changed, as well as providing access to the collection itself.
+Action objects are emitted by the `actions` property which is available from all of the observable collection types in this module.  Action objects describe either the initial state of a collection, or a change which has been applied to the collection's state.
 
-## The action type property
-Every action object instance has one property in common - its `type`. This string describes the state change represented by this action. Many of the available actions are *specific to the collection type*, but a few are common to all or most.
+Each collection type has a base class for any actions it may emit. For example, `ObservableArray` uses `ArrayAction`, `ObservableSet` uses `SetAction` and so on.  That base class is never emitted directly though, in favour of a specific subclass based upon the precise action which occurred.  Documentation links for each individual collection's action types follow, the [weak collection wrappers] use the same action classes as their weak counterparts.
 
-Value | Meaning
-:---: | -------
-**initialState** | Not a state change per-se. Represents the creation of the collection with zero or more initial values.
-**replaceContents** | Occurs when the contents of a collection are replaced with entirely new values. *Not applicable to 'weak' collections unless [the clearable wrapper] is used.*
-**clear** | Occurs when the contents of a collection are cleared. *Applicable to non-'weak' maps and sets, and [their clearable 'weak' wrappers].*
+* [Array actions](ArrayAction)
+* [Set actions](SetAction)
+* [Map actions](MapAction)
+* [WeakSet actions](WeakSetAction)
+* [WeakMap actions](WeakMapAction)
 
-Other action types are available but they are *specific to the collection type*.
+[weak collection wrappers]: WeakCollectionWrappers
 
-[the clearable wrapper]: WeakCollectionWrappers
-[their clearable 'weak' wrappers]: WeakCollectionWrappers
+## Common to all action objects
+All action objects share two properties in common; these are **the action type property** indicating which type of action it represents and also **the collection property** which exposes the collection itself to subscribers.
+
+### The action type
+Every action object has a string property named `type` which indicates what action has occurred to the collection.  The possible action types *largely depend upon the collection type*; refer to the collection-type-specific documentation linked above.  Three action types are common to all-or-most collections though.
+
+Action type value   | Meaning
+:---------------:   | -------
+**initialState**    | Represents the creation/initialization of the collection with zero or more initial values.  *Common to all collection types*.
+**replaceContents** | Occurs when the contents of a collection are replaced with entirely new values. *Not applicable to 'weak' collections unless [the wrapper class] is used.*
+**clear**           | Occurs when the contents of a collection are cleared. *Not applicable to arrays or to 'weak' collections unless [the wrapper class] is used.*
+
+The `type` property *can be used as a discriminator between possible actions*.  Developers may also accomplish this via the `instanceof` keyword.  For example `if(anAction instanceof ArrayPushAction) { /* It's a push! /* }`.  Use whichever technique you prefer.
+
+[the wrapper class]: WeakCollectionWrappers
 
 ## The collection property
-Every action object also provides at least one other property, a reference to the collection itself. This property is named either `array`, `map` or `set` depending on the underlying collection type.
+The collection property allows subscribers to read the collection itself.  The property name depends upon the underlying collection type; the name will be one of `array`, `map` or `set`.
 
-## Further properties are specific to the collection/action
-Actions may have further properties depending upon which action the `type` property represents. Generally-speaking, these properties provide access to the parameters with which the collection was modified. For example, when pushing to an array, the 'push action' object exposes the items which were added to the end of the array.
+*Beware that modifying the collection* from a subscriber to that same collection can be dangerous.  It could lead to an unwanted loop, perhaps even an infinite one.
 
-The collection & action-specific properties (along with the additional action types) are documented with the collection which uses them.
-
-* [Array](ObservableArray)
-* [Set](ObservableSet)
-* [Map](ObservableMap)
-* [WeakSet](ObservableWeakSet)
-* [WeakMap](ObservableWeakMap)
-* [WeakSetWrapper](ObservableWeakSetWrapper)
-* [WeakMapWrapper](ObservableWeakMapWrapper)
+> Imagine a naïve subscription to an observable array with the intention that any change triggers a sort on that array.  An item is pushed to the array, which triggers an action, which sorts it, which triggers an action, which sorts it again, which triggers an action ...
