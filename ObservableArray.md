@@ -19,9 +19,7 @@ All of the properties supported by an ES2015 array are supported by an observabl
 [a stream of observable actions]: ObservableActions
 
 ## Functions
-All of the functions which are supported by an ES2015 array are supported by an observable array and have the same functionality.
-
-In addition to their normal functionality, each of the following functions will emit [an observable action] from the `actions` property of the observable array.
+All of the functions which are supported by an ES2015 array are supported by an observable array and have the same baseline functionality. In addition, each of the following functions will emit [an observable action] from the `actions` property of the observable array.
 
 * `copyWithin`
 * `fill`
