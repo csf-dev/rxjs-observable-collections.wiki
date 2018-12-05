@@ -1,10 +1,4 @@
-**Observable collections** provides implementations of JavaScript/ECMAScript collection types which emit a stream of [rxjs observable] actions as the collections' contents are altered.
-
-* [Array](ObservableArray)
-* [Set](ObservableSet)
-* [Map](ObservableMap)
-* [WeakSet](ObservableWeakSet)
-* [WeakMap](ObservableWeakMap)
+**Observable collections** provides implementations of JavaScript/ECMAScript collection types which emit a stream of [rxjs observable] actions as the collections' contents are altered.  The built-in collection types supported are [Array](ObservableArray), [Set](ObservableSet), [Map](ObservableMap), [WeakSet](ObservableWeakSet) & [WeakMap](ObservableWeakMap).
 
 Also available are [two wrapper classes] which augment `WeakSet` and `WeakMap` adding the ability to clear them and/or replace their contents in an observable manner.
  
