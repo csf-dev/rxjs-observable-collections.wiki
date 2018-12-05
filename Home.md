@@ -16,7 +16,7 @@ All of these classes expose a common property, named `actions`. This property is
 Where supported by the environment, the observable implementations of the collection types *subclass the built in collection types they supplement*.  The [weak collection wrappers], on the other hand, *do not subclass the built-in collections*.
 
 ## Browser/environment support
-When transpiled via [Babel] and [FlowJS], this module should support **ECMAScript 5** environments and up.  The [target browser support profile] covers more than 93% of browsers in global use, as of early December 2018.  Explicitly supported browsers are:
+When transpiled via [Babel] and [FlowJS], this module supports **ECMAScript 5** environments and better.  The [target browser support profile] covers more than 93% of browsers in global use, as of early December 2018.  Explicitly supported browsers are:
 
 * Internet Explorer 9+
 * Chrome 55+
