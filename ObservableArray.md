@@ -1,22 +1,17 @@
 The observable implementation of Array is named **ObservableArray**.  This is a subclass of the built-in **Array** type.
 
 ## Construction
-[Normal array objects] may be created via the `Array` constructor with either:
-
-* Zero or more items indicating the initial contents of the array
-* A number indicating the array's initial size
-
-The syntax of an observable array *differs as follows*:
+The syntax of the ObservableArray constructor *differs from that of [normal array objects]*.
 
 ```js
 new ObservableArray(sourceArray)
 ```
 
-The **sourceArray** parameter is optional but if it is provided *it must itself be an array*.  Multiple items passed directly to the constructor is not supported, nor is creating an observable array from just a numeric length.  When the **sourceArray** parameter is provided, its contents are shallow-copied into the created observable array.  Subsequent changes to the source array do not affect the observable array.
+The **sourceArray** parameter is optional but if it is provided *it must itself be an array*.  When the **sourceArray** parameter is provided its contents are shallow-copied into the created observable array.  Subsequent changes to the source array do not affect the observable array.
 
-To create an observable array from a series of items, consider using `ObservableArray.fromValues()`, described below.
+*Multiple items passed directly to the constructor is not supported, nor is creating an observable array from just a numeric length*. To create an observable array from a series of items, consider using `ObservableArray.fromValues()`, described below.
 
-[Normal array objects]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#Syntax
+[normal array objects]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array#Syntax
 
 ## Properties
 All of the properties supported by an ES2015 array are supported by an observable array and have the same values.  In addition, like all observable collections, the observable array exposes an `actions` property.  This emits [a stream of observable actions] as the array is mutated.
