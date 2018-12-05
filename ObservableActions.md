@@ -25,8 +25,8 @@ Action type value   | Meaning
 The `type` property *can be used as a discriminator between possible actions*.  Developers may also accomplish this via the `instanceof` keyword.  The two following lines of code will accomplish the same thing; use whichever technique you prefer.
 
 ```js
-if(anAction.type === 'push')            { /* It's a push! /* }`
-if(anAction instanceof ArrayPushAction) { /* It's a push! /* }`
+if(anAction.type === 'push')            { /* It's a push! */ }`
+if(anAction instanceof ArrayPushAction) { /* It's a push! */ }`
 ```
 
 [the wrapper class]: WeakCollectionWrappers
