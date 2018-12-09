@@ -2,7 +2,7 @@ Action objects are emitted by the `actions` property which is available from all
 
 Each collection type has a base class for any actions it may emit. For example, `ObservableArray` uses `ArrayAction`, `ObservableSet` uses `SetAction` and so on.  That base class is never emitted directly though, in favour of a specific subclass based upon the precise action which occurred.  Documentation links for each individual collection's action types follow, the [weak collection wrappers] use the same action classes as their weak counterparts.
 
-* [Array actions](#Array_action_types)
+* [Array actions](#Array-action-types)
 * [Set actions](SetAction)
 * [Map actions](MapAction)
 * [WeakSet actions](WeakSetAction)
@@ -90,12 +90,12 @@ This action type indicates that the Array [`unshift` function](https://developer
     * Note that 'rest parameters' used with the original unshift function are combined into a single array for this property
 
 ### resize
-This action type indicates that the Array has been [resized to a new length](ObservableArray#ObservableArray.prototype.resize).  The action `type` (see above) is 'resize' and an action object of this type exposes one additional property:
+This action type indicates that the Array has been [resized to a new length](ObservableArray#ObservableArrayprototyperesize).  The action `type` (see above) is 'resize' and an action object of this type exposes one additional property:
 
 * **newLength** - a number which indicates the new length of the array
 
 ### setItem
-This action type indicates that a single item in the array [has been set by index](ObservableArray#ObservableArray.prototype.setItem).  The action `type` (see above) is 'setItem' and an action object of this type exposes two additional properties:
+This action type indicates that a single item in the array [has been set by index](ObservableArray#ObservableArrayprototypesetItem).  The action `type` (see above) is 'setItem' and an action object of this type exposes two additional properties:
 
 * **index** - a number which indicates the index at which the item was set
 * **value** - an item which was set into the given index
