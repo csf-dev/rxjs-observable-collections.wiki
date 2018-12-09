@@ -2,7 +2,7 @@ Action objects are emitted by the `actions` property which is available from all
 
 Each collection type has a base class for any actions it may emit. For example, `ObservableArray` uses `ArrayAction`, `ObservableSet` uses `SetAction` and so on.  That base class is never emitted directly though, in favour of a specific subclass based upon the precise action which occurred.  Documentation links for each individual collection's action types follow, the [weak collection wrappers] use the same action classes as their weak counterparts.
 
-* [Array actions](ArrayAction)
+* [Array actions](#Array_action_types)
 * [Set actions](SetAction)
 * [Map actions](MapAction)
 * [WeakSet actions](WeakSetAction)
@@ -37,3 +37,66 @@ The collection property allows subscribers to read the collection itself.  The p
 *Beware that modifying the collection* from a subscriber to that same collection can be dangerous.  It could lead to an unwanted loop, perhaps even an infinite one.
 
 > Imagine a naïve subscription to an observable array with the intention that any change triggers a sort on that array.  An item is pushed to the array, which triggers an action, which sorts it, which triggers an action, which sorts it again, which triggers an action ...
+
+## Array action types
+The following action types are specific to an [observable array](ObservableArray).
+
+### copyWithin
+This action type indicates that the Array [`copyWithin` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/copyWithin) has been used to modify the array.  The action `type` (see above) is 'copyWithin' and an action object of this type exposes three additional properties:
+
+* **target** - a number which corresponds to the `target` parameter of the original copyWithin function
+* **start** - a number which corresponds to the `start` parameter of the original copyWithin function
+* **end** - an optional number which corresponds to the `end` parameter of the original copyWithin function
+
+### fill
+This action type indicates that the Array [`fill` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/fill) has been used to modify the array.  The action `type` (see above) is 'fill' and an action object of this type exposes three additional properties:
+
+* **value** - an item which corresponds to the `value` parameter of the original fill function
+* **start** - an optional number which corresponds to the `start` parameter of the original fill function
+* **end** - an optional number which corresponds to the `end` parameter of the original fill function
+
+### pop
+This action type indicates that the Array [`pop` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/pop) has been used to modify the array.  The action `type` (see above) is 'pop'.  Actions of this type have no extra properties above those common to all actions.
+
+### push
+This action type indicates that the Array [`push` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push) has been used to modify the array.  The action `type` (see above) is 'push' and an action object of this type exposes one additional property:
+
+* **elements** - an array of the items corresponding to the `elements` parameter of the original push function
+    * Note that 'rest parameters' used with the original push function are combined into a single array for this property
+
+### reverse
+This action type indicates that the Array [`reverse` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reverse) has been used to modify the array.  The action `type` (see above) is 'reverse'.  Actions of this type have no extra properties above those common to all actions.
+
+### shift
+This action type indicates that the Array [`shift` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/shift) has been used to modify the array.  The action `type` (see above) is 'shift'.  Actions of this type have no extra properties above those common to all actions.
+
+### sort
+This action type indicates that the Array [`sort` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort) has been used to modify the array.  The action `type` (see above) is 'sort' and an action object of this type exposes one additional property:
+
+* **compareFunction** - an optional function which corresponds to the `compareFunction` parameter of the original sort function
+
+### splice
+This action type indicates that the Array [`splice` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/splice) has been used to modify the array.  The action `type` (see above) is 'splice' and an action object of this type exposes three additional properties:
+
+* **start** - a number which corresponds to the `start` parameter of the original splice function
+* **deleteCount** - an optional number which corresponds to the `deleteCount` parameter of the original splice function
+* **items** - an optional array which corresponds to the `items` parameter of the original splice function
+    * Note that 'rest parameters' used with the original splice function are combined into a single array for this property
+
+### unshift
+This action type indicates that the Array [`unshift` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/unshift) has been used to modify the array.  The action `type` (see above) is 'unshift' and an action object of this type exposes one additional property:
+
+* **elements** - an array of the items corresponding to the `elements` parameter of the original unshift function
+    * Note that 'rest parameters' used with the original unshift function are combined into a single array for this property
+
+### resize
+This action type indicates that the Array has been [resized to a new length](ObservableArray#ObservableArray.prototype.resize).  The action `type` (see above) is 'resize' and an action object of this type exposes one additional property:
+
+* **newLength** - a number which indicates the new length of the array
+
+### setItem
+This action type indicates that a single item in the array [has been set by index](ObservableArray#ObservableArray.prototype.setItem).  The action `type` (see above) is 'setItem' and an action object of this type exposes two additional properties:
+
+* **index** - a number which indicates the index at which the item was set
+* **value** - an item which was set into the given index
+
