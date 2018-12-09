@@ -29,6 +29,7 @@ All of the functions which are supported by an ES2015 map are supported by an ob
 
 * `set`
 * `delete`
+    * Note - if `delete` is used and the key to be deleted does not exist in the map, *no observable action will be emitted*, since the map was not actually changed.
 * `clear`
 
 The following additional function is available:

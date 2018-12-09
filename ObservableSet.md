@@ -18,7 +18,9 @@ All of the properties supported by an ES2015 set are supported by an observable 
 All of the functions which are supported by an ES2015 set are supported by an observable set and have the same baseline functionality. In addition, each of the following functions will emit [an observable action] from the `actions` property of the observable set.
 
 * `add`
+    * Note - if `add` is used and the item to be added already exists in the set, *no observable action will be emitted*, since the set was not actually changed.
 * `delete`
+    * Note - if `delete` is used and the item to be deleted does not exist in the set, *no observable action will be emitted*, since the set was not actually changed.
 * `clear`
 
 The following additional function is available:
