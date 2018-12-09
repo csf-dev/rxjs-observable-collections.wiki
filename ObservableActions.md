@@ -3,10 +3,8 @@ Action objects are emitted by the `actions` property which is available from all
 Each collection type has a base class for any actions it may emit. For example, `ObservableArray` uses `ArrayAction`, `ObservableSet` uses `SetAction` and so on.  That base class is never emitted directly though, in favour of a specific subclass based upon the precise action which occurred.  Documentation links for each individual collection's action types follow, the [weak collection wrappers] use the same action classes as their weak counterparts.
 
 * [Array actions](#Array-action-types)
-* [Set actions](SetAction)
-* [Map actions](MapAction)
-* [WeakSet actions](WeakSetAction)
-* [WeakMap actions](WeakMapAction)
+* [Set/WeakSet actions](#Set-action-types)
+* [Map/WeakMap actions](#Map-action-types)
 
 [weak collection wrappers]: WeakCollectionWrappers
 
@@ -100,3 +98,31 @@ This action type indicates that a single item in the array [has been set by inde
 * **index** - a number which indicates the index at which the item was set
 * **value** - an item which was set into the given index
 
+
+## Set action types
+The following action types are specific to [observable sets](ObservableSet), [observable weak sets](ObservableWeakSet) and [the weak set wrapper](WeakCollectionWrappers).
+
+### add
+This action type indicates that the Set [`add` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/add) has been used to modify the set.  The action `type` (see above) is 'add' and an action object of this type exposes one additional property:
+
+* **value** - an item which corresponds to the `value` parameter of the original add function
+
+### delete
+This action type indicates that the Set [`delete` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set/delete) has been used to modify the set.  The action `type` (see above) is 'delete' and an action object of this type exposes one additional property:
+
+* **value** - an item which corresponds to the `value` parameter of the original delete function
+
+## Map action types
+The following action types are specific to [observable maps](ObservableMap), [observable weak maps](ObservableWeakMap) and [the weak map wrapper](WeakCollectionWrappers).
+
+### set
+This action type indicates that the Map [`set` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/set) has been used to modify the map.  The action `type` (see above) is 'set' and an action object of this type exposes three additional properties:
+
+* **key** - an item which corresponds to the `key` parameter of the original set function
+* **value** - an item which corresponds to the `value` parameter of the original set function
+* **newKey** - a boolean which is `true` if a new key was created by this action, or `false` if it reused an existing key in the map
+
+### delete
+This action type indicates that the Map [`delete` function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map/delete) has been used to modify the map.  The action `type` (see above) is 'delete' and an action object of this type exposes one additional property:
+
+* **key** - an item which corresponds to the `key` parameter of the original delete function
